@@ -42,3 +42,23 @@ html{scroll-padding-top:100px}body{background:radial-gradient(ellipse at 81% -10
 @media(max-width:380px){.noir-stage{height:390px}.noir-sheet{width:55%;height:61%}.noir-sheet h2{font-size:23px}.noir-signal{font-size:8px;padding:7px}.noir-stage-top{font-size:8px;left:12px;right:12px}.noir-intro h1.noir-headline{font-size:75px}.noir-lens{right:5%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.noir-reveal{opacity:1;transform:none}}
 @media print{.page-intro h1,.resume h1{background:none;color:black!important;-webkit-text-fill-color:#000}.article h2,.resume h2,.resume h3{color:black!important}}
+/* Interior pages share the portfolio palette and typography. */
+@font-face{font-family:Portfolio;src:url(SpaceGrotesk_400Regular.ttf);font-weight:400}
+@font-face{font-family:Portfolio;src:url(SpaceGrotesk_700Bold.ttf);font-weight:700}
+@media screen{
+:root{--sans:Portfolio,system-ui,sans-serif;--bg:#151513;--panel:#21211e;--panel2:#2a2925;--text:#f6f4ea;--muted:#cecdc4;--soft:#b69cff;--sage:#ffef69;--lav:#b69cff;--sand:#ff945b;--border:#45453e;--crimson:#ff783c;--gold:#ffef69;--silver:#f6f4ea;--ink:#151513}
+[data-theme=light]{--bg:#faf8ef;--text:#151513;--panel:#fff;--panel2:#eeeae1;--muted:#41413d;--soft:#5d3f99;--sage:#ffdf48;--lav:#704aab;--border:#cdc9bf;--gold:#754400;--silver:#222;--ink:#151513}
+body,.page-intro h1,.gallery-intro h1,.article h2,.resume h1,.resume h2,.sectionhead h2,.contact h2{font-family:var(--sans)}
+.page-intro h1,.gallery-intro h1,.resume h1,.sectionhead h2,.article h2,.resume h2,.contact h2{color:var(--text);background:none;-webkit-text-fill-color:currentColor;font-weight:700;letter-spacing:-.055em}
+.header .contact-btn{border-radius:48px;background:#ffef69;color:#151513;border:none}
+.header .navlinks a:hover{color:var(--lav)}
+}
+@media screen{
+body{background:var(--bg)}
+.case:nth-child(1),.contact{background:var(--panel);color:var(--text);border:1px solid var(--border)}
+.case:nth-child(1){border-top:4px solid #b69cff}
+.case:nth-child(2){border-top:4px solid #ff783c}
+.case:nth-child(3){border-top:4px solid #ffdf48}
+.btn.primary,.contact-btn{background:#ffef69;color:#151513;border-color:transparent}
+.btn.primary:hover,.contact-btn:hover{background:#b69cff;color:#151513}
+}
