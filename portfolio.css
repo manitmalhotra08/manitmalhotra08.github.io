@@ -144,7 +144,7 @@ h1{order:1}.intro{position:static;width:100%;text-align:center;margin:8px auto 3
 #next:hover{transform:none}
 @media(max-width:760px){
 .portrait[aria-pressed=true] ~ .tip{visibility:hidden}
-.portrait[aria-pressed=true] ~ .smile{left:0;bottom:37cqw;width:13%}
+
 .reverse:after{content:'Tap to flip back';font:12px Mono,monospace}
 .reverse{padding:4% 6%}
 }
@@ -166,7 +166,7 @@ h1{order:1}.intro{position:static;width:100%;text-align:center;margin:8px auto 3
 .play-icon:before{content:'';border-left:10px solid var(--bg);border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
 #playReel:hover .play-icon{transform:scale(1.15);background:var(--y)}
 @media(max-width:930px){#playReel{font-size:15px;gap:6px}.play-icon{width:29px}}
-@media(max-width:760px){.actions{justify-content:center;gap:26px}.reverse{inset:8% 10% 7%;padding:8% 6% 4%}.reverse b{font-size:1.6em}.snap{right:-13%;top:-13%;width:27%}.portrait[aria-pressed=true] ~ .smile{left:-2%;bottom:35cqw}}
+@media(max-width:760px){.actions{justify-content:center;gap:26px}.reverse{inset:8% 10% 7%;padding:8% 6% 4%}.reverse b{font-size:1.6em}.snap{right:-13%;top:-13%;width:27%}}
 @media(max-width:425px){.reverse{padding:9% 4% 2%;gap:3%;font-size:14px}.reverse b{font-size:1.45em}}
 @media(max-width:370px){.reverse{inset:5% 7% 6%;gap:2%;padding:8% 5% 2%}.snap{right:-11%;width:24%}.reverse b{font-size:1.28em}}
 #reel{width:min(92vw,1100px,128dvh);background:#151513;color:var(--paper);border:1px solid #505047}
@@ -204,7 +204,7 @@ h1{order:1}.intro{position:static;width:100%;text-align:center;margin:8px auto 3
 @media(max-width:760px){
 .intro{width:100%}.intro h2{font-size:clamp(24px,7vw,32px)}.intro h2 br{display:none}.intro h2 span{margin-left:.2em}
 .tip{right:-2.5%;top:auto;bottom:23cqw;width:18%;font-size:5.2cqw}.tip svg{margin-left:-7%}
-.smile{left:-1%;bottom:24cqw;width:13%}
+.smile{left:-1%;bottom:32cqw;width:12%}
 .print-frame{inset:5% 17% 4%}.print:before{border-width:3px}
 header{padding:18px 0 25px;display:grid;grid-template-columns:1fr auto;row-gap:17px}
 .signature{font-size:19px;gap:7px}.signature .flower{width:25px}nav{grid-row:2;grid-column:span 2;justify-content:space-between;font-size:14px;gap:4px}nav .resume{display:inline}
@@ -214,3 +214,9 @@ header{padding:18px 0 25px;display:grid;grid-template-columns:1fr auto;row-gap:1
 main{overflow-x:clip}
 .intro h2 span:after{bottom:-.13em}
 @media(max-width:760px){.intro p{margin-top:1.18em}}
+
+/* Keep the artwork off the rotating card during both directions of the flip. */
+.rays{opacity:1;transition:opacity .14s .54s,transform .3s}
+.portrait[aria-pressed=true] .rays{opacity:0;transition:none}
+@media(max-width:760px){.rays .zigzag{display:none}.poster:has(.portrait:hover) .smile{transform:rotate(-14deg)}}
+@media(prefers-reduced-motion:reduce){.rays{transition:none}}
