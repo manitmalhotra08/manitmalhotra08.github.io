@@ -1,0 +1,102 @@
+/* Shared interior layout. Keep the SEO case studies as the type reference. */
+@media screen {
+  html {scroll-padding-top:77px}
+  .navlinks a[aria-current]::after,
+  body:has(#web-projects:target) .navlinks a[href$="#web-projects"]::after {right:0}
+  body:has(#web-projects:target) .navlinks a[href="work.html"]:not(:hover)::after {right:100%}
+  .page-intro h1, .page-intro h2 {
+    font:700 clamp(40px,5vw,66px)/1.06 var(--sans);
+    letter-spacing:-.055em; margin:9px 0 16px; text-wrap:balance
+  }
+  #web-projects {padding-top:0; margin-top:42px}
+  .lead {text-wrap:pretty}
+  .gallery, .projectgrid, .filmgrid, .timeline {gap:15px}
+  .timeline {display:grid; margin-bottom:42px}
+  :is(.project,.art,.film,.job,.card) {--stripe:#b69cff}
+  :is(.project,.art,.film,.job,.card):nth-child(3n+2) {--stripe:#ff783c}
+  :is(.project,.art,.film,.job,.card):nth-child(3n) {--stripe:#ffdf48}
+  .gallery .art:nth-child(3n+1 of :not([hidden])) {--stripe:#b69cff}
+  .gallery .art:nth-child(3n+2 of :not([hidden])) {--stripe:#ff783c}
+  .gallery .art:nth-child(3n of :not([hidden])) {--stripe:#ffdf48}
+  main :is(.project,.art,.film,.job,.card) {
+    min-width:0; color:var(--text); background:var(--panel);
+    border:1px solid var(--border); border-top:4px solid var(--stripe); border-radius:5px
+  }
+  main .case.card p, .contact p, .sect-head p {color:var(--muted)}
+  main :is(.art,.project):hover {border-color:var(--stripe)}
+  .art[hidden] {display:none}
+  main :is(.art,.project,.filter):focus-visible {outline:2px solid var(--soft);outline-offset:4px}
+  .projectgrid-visual .project-text, .art-caption {padding:21px 23px 24px;gap:16px}
+  .art-media {aspect-ratio:1.6}
+  .project-text .mono, .art-caption small, .film .mono, .job time, .tag {
+    font:600 11px/1.5 var(--mono);letter-spacing:.035em;text-transform:uppercase;color:var(--text)
+  }
+  .art-caption small, .projectgrid-visual .project-text .mono {margin-bottom:9px}
+  .projectgrid-visual .project-text h3, .art-caption strong, .film h3, .credentials h3, .job h3 {
+    font:400 28px/1.1 Georgia,serif;letter-spacing:-.05em;text-wrap:pretty
+  }
+  .project-text p, .film p, .job li {font:400 15px/1.6 var(--sans);color:var(--muted)}
+  .project-text p {margin-top:9px}
+  .tools {display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap}
+  .filters, #gallery-count, .sect-head p {margin:0}
+  .filter {font:700 14px/1.4 var(--sans);color:var(--text)}
+  .filter:hover {border-color:var(--soft)}
+  .filter[aria-pressed=true], .contact .btn.primary {background:#ffef69;color:#151513;border-color:transparent}
+  .motion {margin-top:42px}
+  .job {grid-template-columns:minmax(280px,1fr) 2fr;gap:32px;padding:25px}
+  .job h2 {font:700 42px/1.06 var(--sans);letter-spacing:-2px;margin:12px 0}
+  .job small {display:block;color:var(--muted);margin-top:8px}
+  .duties ul {margin:0;padding-left:18px}
+  .duties li {padding-left:4px}
+  .duties li + li {margin-top:8px}
+  .duties li::marker {color:var(--soft)}
+  .credentials a {text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--gold)}
+  .contact .btn.secondary {background:var(--panel2);border-color:var(--border);color:var(--text)}
+  .contact .btn:hover {background:#b69cff;color:#151513}
+}
+@media screen and (max-width:1000px) {
+  .filmgrid {grid-template-columns:1fr}
+  .gallery {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .job {grid-template-columns:1fr;gap:20px}
+  .projectgrid-visual {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .projectgrid-visual>.project:nth-child(n) {grid-column:span 1}
+}
+@media screen and (max-width:800px) {
+  html {scroll-padding-top:112px}
+  .navlinks {justify-content:space-between;gap:6px}
+  .grid3 {grid-template-columns:1fr}
+  .job, .card, .art-caption, .projectgrid-visual .project-text {padding:20px}
+  .sect-head p {margin-top:10px}
+  .page-intro .lead {margin-bottom:12px}
+  .film {grid-template-columns:minmax(105px,30%) 1fr;gap:14px}
+}
+@media screen and (max-width:600px) {
+  .gallery, .projectgrid-visual {grid-template-columns:minmax(0,1fr)}
+  .filters {display:grid;grid-template-columns:repeat(2,1fr);width:100%;gap:8px}
+  .filter {padding:9px 6px}
+  .film h3 {font-size:24px}
+}
+@media screen and (max-width:370px) {
+  .navlinks {font-size:11px;gap:4px}
+  .navright {gap:5px}
+  .nav {column-gap:4px}
+  .film {grid-template-columns:1fr}
+}
+@media screen and (max-width:900px) {
+  html {scroll-padding-top:110px}
+  .nav {display:grid;grid-template-columns:1fr auto;gap:9px 4px;padding:12px 0}
+  .navlinks {grid-column:1/-1;order:3;justify-content:space-between;padding:7px 0}
+  .navright {gap:7px}
+}
+@media screen and (max-width:440px) {
+  .brand small {display:none}
+  .brand {gap:7px;font-size:15px}
+  .logo, .theme {width:37px;height:37px}
+  .contact-btn {font-size:12px;padding:10px}
+}
+@media screen and (max-width:355px) {
+  .brand {font-size:14px;gap:5px}
+  .navright {gap:4px}
+  .contact-btn {padding:10px 7px}
+  .navlinks {font-size:10.5px}
+}
